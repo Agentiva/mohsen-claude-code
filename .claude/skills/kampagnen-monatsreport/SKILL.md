@@ -233,9 +233,16 @@ lässt, kommt in „Offene Punkte", danach geht es normal weiter.
 
 Spalte **„Kampagne betreut von ..."** (Personenfeld, Wert wie `["user://<id>"]`).
 Der Spaltenname wurde schon einmal umbenannt (früher „Kampagne betreut von (1)").
-Den aktuellen Namen immer aus dem Schema lesen (Schritt 5); die Spalten
-„<Monat> Kampagne betreut von ..." (z. B. „November Kampagne betreut von ...")
-sind Monats-Schnappschüsse und werden von der Routine nicht verwendet.
+Den aktuellen Namen immer aus dem Schema lesen (Schritt 5).
+
+**Monats-Schnappschuss hat Vorrang:** Gibt es eine Spalte
+„<MONAT_DE> Kampagne betreut von ..." für den Berichtsmonat (z. B. „November
+Kampagne betreut von ..." beim November-Lauf), gilt für diesen Lauf **deren** Wert
+als Betreuer – dort wird festgehalten, wer die Kampagne in dem Monat betreut hat
+(Beispiel 11/2026: WeSt GmbH steht aktuell auf Anthony, im November-Schnappschuss
+auf Mo → November-Werte wie eine Mo-Zeile). Nur wenn es die Schnappschuss-Spalte
+nicht gibt, „Kampagne betreut von ..." nehmen. Abweichungen zwischen beiden
+Spalten in der Abschlussmeldung auflisten.
 Nach der User-ID entscheiden, nicht nach dem Anzeigenamen:
 
 | Betreuer | User-ID | Woche 1–4 | `SPALTE_MONAT` | `SPALTE_RICHTIG` | Ampel + Report |
@@ -421,8 +428,15 @@ Maßnahme: <1–3 konkrete, umsetzbare Schritte. Keine Allgemeinplätze.>
 - Zielwert je Stufe: Starter „ab 4", Medium „ab 11", Groß „ab 23".
 - Die Zeile „Abrechenbar (max. 10)" **nur bei Mo-Zeilen**; bei Anthony-Zeilen
   weglassen.
-- Vormonatswert aus der Monatsspalte des Vormonats lesen; ist sie leer oder fehlt
-  sie, die Zeile weglassen statt „k. A." zu schreiben.
+- Vormonatswert aus der Monatsspalte des Vormonats lesen. Das Board wird zwischen
+  den Läufen von Hand umgebaut (Spalten umbenannt, z. B. „Oktober" → „November",
+  alte Werte geleert). Fehlt die Vormonatsspalte, den Wert **vor dem Überschreiben**
+  aus dem bisherigen Report-Text lesen („Meetings <Vormonat>: N"); gibt es auch den
+  nicht, die Zeile weglassen statt „k. A." zu schreiben.
+- **Vor dem Schreiben prüfen,** ob die Spalte „<MONAT_DE>" alte Werte aus dem
+  Vormonat enthält (typisch nach einer Umbenennung) – sie werden für alle
+  geschriebenen Zeilen überschrieben; Zeilen ohne Betreuer und ohne Meetings mit
+  Altwert unter „Offene Punkte" melden.
 - Bei gekündigten Kunden in der Analyse kurz vermerken, dass die Kampagne gekündigt
   ist; als Maßnahme dann nur, was noch sinnvoll ist (z. B. offene Meeting Requests
   übergeben), keine Optimierungsvorschläge.
